@@ -1,0 +1,81 @@
+{
+  "title": "Sumpah Cinta di Hujung Jalan",
+  "genre": "90s Malay Rock Duet Ballad",
+  "mood": "Syahdu, Romantis, Bertenaga di Chorus",
+  "theme": "Kisah dua jiwa yang terpisah jarak namun disatukan oleh kesetiaan dan rindu abadi",
+  "audio_synthesis_prompt": "1.  **Analyze User Input:**\n   - Genre: 90s Malay Rock Duet Ballad\n   - Mood: Syahdu, Romantis, Bertenaga di Chorus\n   - BPM: 80\n   - Vocal Style: Duet emotive, harmonious with male lead and female harmony\n   - Instruments: Electric Guitar, Piano\n\n2.  **Identify Key Elements for Prompt:**\n   - Genre/",
+  "director_blueprint": {
+    "target_duration": "4:00",
+    "bpm": 80,
+    "key_signature": "E Minor",
+    "vocal_style": "Duet emotive, harmonious with male lead and female harmony",
+    "instrumentation": [
+      "Electric Guitar",
+      "Piano"
+    ],
+    "arrangement_timeline": [
+      {
+        "section": "Intro",
+        "start_time": "0:00",
+        "end_time": "0:15",
+        "energy": "Low"
+      },
+      {
+        "section": "Verse 1",
+        "start_time": "0:15",
+        "end_time": "0:45",
+        "energy": "Medium"
+      },
+      {
+        "section": "Pre-Chorus",
+        "start_time": "0:45",
+        "end_time": "1:00",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus 1",
+        "start_time": "1:00",
+        "end_time": "1:35",
+        "energy": "High"
+      },
+      {
+        "section": "Verse 2",
+        "start_time": "1:35",
+        "end_time": "2:05",
+        "energy": "Medium"
+      },
+      {
+        "section": "Pre-Chorus",
+        "start_time": "2:05",
+        "end_time": "2:20",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus 2",
+        "start_time": "2:20",
+        "end_time": "2:55",
+        "energy": "High"
+      },
+      {
+        "section": "Bridge",
+        "start_time": "2:55",
+        "end_time": "3:20",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus 3",
+        "start_time": "3:20",
+        "end_time": "3:55",
+        "energy": "High"
+      },
+      {
+        "section": "Outro",
+        "start_time": "3:55",
+        "end_time": "4:00",
+        "energy": "Low"
+      }
+    ]
+  },
+  "full_lyrics": "Tajuk Lagu: Sumpah Cinta di Hujung Jalan\nGenre: 90s Malay Rock Duet Ballad\n[Intro]\n(Petikan gitar elektrik dengan distorsi lembut, disusuli alunan piano yang melankolik dan dram yang perlahan)\n[Verse 1 (Lelaki)]\nDi celah kota yang tidak pernah lena,\nAku berdiri meredah sunyi yang hampa,\nLampu neon memancar membelah gelita,\nNamun jiwaku tetap dirundung duka.\n[Pre-Chorus (Lelaki)]\nDeru kenderaan bagai lautan suara,\nMembawa pergi sisa-sisa bicara,\nHati meronta mencari cahaya,\nDi tengah hiruk yang membunuh jiwa.\n[Chorus (Duet Bersama)]\nSumpah cinta yang terpatri di hujung jalan,\nMenjadi kompas di tengah kedinginan,\nWalau samudera luas memisahkan badan,\nSetia ini takkan pernah terpadamkan.\n[Verse 2 (Wanita)]\nBulan di langit saksi yang setia,\nMenatap diriku yang dilingkung hiba,\nMengenang wajahmu di dalam doa,\nMencari sinar di sebalik gelora.\n[Pre-Chorus (Wanita)]\nAngin malam membisikkan nama,\nMenyentuh sukma yang kian merana,\nNamun janji kita tetap bermaharaja,\nMenanti waktu untuk kita bersama.\n[Chorus (Duet Bersama)]\nSumpah cinta yang terpatri di hujung jalan,\nMenjadi kompas di tengah kedinginan,\nWalau samudera luas memisahkan badan,\nSetia ini takkan pernah terpadamkan.\n[Bridge (Duet Bersahutan)]\n(Lelaki): Biarpun jarak menjadi tembok yang tinggi,\n(Wanita): Aku di sini tetap menanti janji,\n(Lelaki): Menepis rindu yang membakar di hati,\n(Wanita): Hingga ke syurga kita kan kembali!\n[Chorus (Duet Harmoni)]\n(Vokal harmoni yang tinggi dan bertenaga dengan distorsi gitar yang gah)\nSumpah cinta yang terpatri di hujung jalan,\nMenjadi kompas di tengah kedinginan,\nWalau samudera luas memisahkan badan,\nSetia ini takkan pernah terpadamkan!\n[Outro]\n(Petikan gitar akustik yang perlahan, kembali ke suasana sayu)\nDi hujung jalan... kita bertemu...\nHanya kamu...\n(Fade out)",
+  "created_at": "2026-08-17 20:21:59"
+}
