@@ -40,7 +40,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
 
-      - name: Pasang Dependensi Python
+      - name: Pasang Dependensi Python (Termasuk WORLD Vocoder)
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
@@ -68,7 +68,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Tiada perubahan fail untuk di-commit."
           else
-            git commit -m "chore(release): auto-generated new song audio & metadata [skip ci]"
+            git commit -m "chore(release): auto-generated new melodic singing song [skip ci]"
             git push origin main
           fi
 

@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """
-FluidSynth SoundFont Audio Synthesizer & DSP Mastering Engine
-Menyintesis muzik minus-one studio sebenar daripada fail MIDI SoundFont
-dan mengadun trek vokal duet menggunakan Studio DSP.
+Audio Synthesizer & Mixing Engine
+Menggabungkan trek instrumental SoundFont bersama vokal nyanyian melodi.
 """
 
 import os
-import re
 import tempfile
 import subprocess
 import numpy as np
@@ -16,11 +14,8 @@ from mutagen.easyid3 import EasyID3
 from mutagen.mp3 import MP3
 
 from src.midi_composer import create_rock_ballad_midi
-from src.vocal_router import vocal_router, parse_vocal_sections, SECTION_MELODIC_PRESETS
+from src.vocal_router import vocal_router, clean_and_parse_lyrics
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
-# Laluan SoundFont Sistem Standard di Ubuntu / WSL
 SOUNDFONT_PATHS = [
     "/usr/share/sounds/sf2/FluidR3_GM.sf2",
     "/usr/share/sounds/sf2/default.sf2",
@@ -29,7 +24,6 @@ SOUNDFONT_PATHS = [
 
 
 def find_system_soundfont() -> str:
-    """Mencari fail SoundFont .sf2 di dalam sistem WSL."""
     for p in SOUNDFONT_PATHS:
         if os.path.exists(p):
             return p
@@ -53,6 +47,7 @@ class AudioSynthesizer:
         raw_lyrics = song_data.get("full_lyrics", "")
 
         bpm = blueprint.get("bpm", 80)
+        key = blueprint.get("key_signature", "Am")
         target_duration = blueprint.get("target_duration", "3:30")
         duration_sec = parse_duration_to_seconds(target_duration, default_sec=210)
         sample_rate = 44100
@@ -67,38 +62,34 @@ class AudioSynthesizer:
             tmp_backing_wav = os.path.join(tmp_dir, "backing.wav")
             tmp_master_vocal_wav = os.path.join(tmp_dir, "master_vocal.wav")
 
-            # 1. Bina Fail MIDI Multi-Trek
-            print(f"🎼 [MIDI ENGINE] Mengarang fail notasi MIDI multi-trek ({duration_sec}s @ {bpm} BPM)...")
+            # 1. Karang Fail MIDI Multi-Trek
+            print(f"🎼 [MIDI ENGINE] Mengarang susunan muzik ({duration_sec}s @ {bpm} BPM | Key: {key})...")
             create_rock_ballad_midi(tmp_midi, duration_sec=duration_sec, bpm=bpm)
 
-            # 2. Render MIDI Menggunakan SoundFont Studio (FluidSynth)
+            # 2. Mainkan Instrumen SoundFont
             sf_path = find_system_soundfont()
             if sf_path:
-                print(f"🎹 [SOUNDFONT ENGINE] Memainkan instrumen studio menggunakan '{Path(sf_path).name}'...")
-                fluidsynth_cmd = [
+                print(f"🎹 [SOUNDFONT ENGINE] Memainkan trek instrumental...")
+                subprocess.run([
                     "fluidsynth", "-ni", sf_path, tmp_midi,
-                    "-F", tmp_backing_wav,
-                    "-r", "44100"
-                ]
-                subprocess.run(fluidsynth_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    "-F", tmp_backing_wav, "-r", "44100"
+                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             else:
-                print("⚠️ [SOUNDFONT WARN]: Fail SoundFont tidak dijumpai, beralih ke mod sintesis pantas FFmpeg...")
                 subprocess.run([
                     "ffmpeg", "-y", "-i", tmp_midi,
-                    "-ar", "44100", "-ac", "2",
-                    tmp_backing_wav
+                    "-ar", "44100", "-ac", "2", tmp_backing_wav
                 ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-            # 3. Susun Vokal Berbilang Watak ke Garis Masa
-            sections = parse_vocal_sections(raw_lyrics)
-            print(f"🎙️  [VOCAL ENGINE] Menyusun {len(sections)} rangkap vokal duet...")
+            # 3. Tapis Lirik & Jana Vokal Nyanyian Melodi
+            sections = clean_and_parse_lyrics(raw_lyrics)
+            print(f"🎙️  [MELODIC SINGING ENGINE] Menyusun {len(sections)} rangkap vokal bernada melodi...")
 
             vocal_master_buffer = np.zeros((total_samples, 2), dtype=np.float32)
-            current_cursor_sample = int(12.0 * sample_rate) # Vokal bermula saat ke-12
+            current_cursor_sample = int(12.0 * sample_rate)
 
             for idx, sec in enumerate(sections, start=1):
                 sec_wav = Path(tmp_dir) / f"sec_{idx}.wav"
-                vocal_router.render_section_vocal(sec, sec_wav)
+                vocal_router.render_section_vocal(sec, sec_wav, key=key)
 
                 if sec_wav.exists():
                     audio_data, sr = sf.read(str(sec_wav), dtype="float32")
@@ -108,27 +99,22 @@ class AudioSynthesizer:
                     sec_len = len(audio_data)
                     if current_cursor_sample + sec_len < total_samples:
                         vocal_master_buffer[current_cursor_sample:current_cursor_sample + sec_len] += audio_data
-                        sec_type = sec["section_type"]
-                        delay_after = SECTION_MELODIC_PRESETS.get(sec_type, {}).get("delay_after", 2.0)
-                        current_cursor_sample += sec_len + int(delay_after * sample_rate)
+                        current_cursor_sample += sec_len + int(2.0 * sample_rate)
 
             sf.write(tmp_master_vocal_wav, vocal_master_buffer, sample_rate)
 
-            # 4. Adunan Akhir: Instrumen Studio + Vokal Duet + DSP Reverb
-            print("🎚️  [AUDIO DSP] Mengadun trek instrumen SoundFont bersama vokal duet...")
-
+            # 4. DSP Mastering (Adunan Rock Band + Vokal Studio)
+            print("🎚️  [AUDIO DSP] Mengadun vokal nyanyian bersama rock backing track...")
             filter_complex = (
-                "[0:a]volume=0.85,stereotools=mlev=0.9:slev=1.2[inst_wide];"
-                "[1:a]highpass=f=100,"
-                "equalizer=f=3000:t=q:w=1.2:g=3.0,"
-                "compand=attacks=0.03:decays=0.2:points=-80/-80|-30/-15|0/-2:soft-knee=6,"
-                "aecho=0.8:0.8:50|120:0.3|0.2,"
-                "volume=2.0[vocal_wet];"
+                "[0:a]volume=0.80,stereotools=mlev=0.85:slev=1.15[inst_wide];"
+                "[1:a]highpass=f=120,equalizer=f=3200:t=q:w=1.2:g=3.5,"
+                "compand=attacks=0.02:decays=0.15:points=-80/-80|-30/-12|0/-1:soft-knee=6,"
+                "aecho=0.8:0.7:60|140:0.3|0.2,volume=2.2[vocal_wet];"
                 "[inst_wide][vocal_wet]amix=inputs=2:duration=first:dropout_transition=3,"
                 "alimiter=limit=0.95:attack=5:release=50[out]"
             )
 
-            ffmpeg_cmd = [
+            subprocess.run([
                 "ffmpeg", "-y",
                 "-i", tmp_backing_wav,
                 "-i", tmp_master_vocal_wav,
@@ -137,24 +123,19 @@ class AudioSynthesizer:
                 "-ac", "2",
                 "-b:a", "256k",
                 str(final_mp3)
-            ]
+            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-            result = subprocess.run(ffmpeg_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-            if result.returncode != 0:
-                print(f"⚠️ [FFMPEG ERROR]: {result.stderr}")
-                raise RuntimeError("Gagal mengadun audio melalui FFmpeg.")
-
-        # 5. Tulis Metadata ID3
+        # 5. Metadata ID3
         try:
             audio = MP3(str(final_mp3), ID3=EasyID3)
             audio["title"] = title
-            audio["artist"] = "Irama AI Studio (MIDI SoundFont Duet)"
+            audio["artist"] = "Irama AI Melodic Engine"
             audio["album"] = "Irama AI Studio Vol. 1"
-            audio["genre"] = song_data.get("genre", "Malay Rock Duet Ballad")
+            audio["genre"] = song_data.get("genre", "90s Malay Rock Duet")
             audio["date"] = "2026"
             audio.save()
-        except Exception as e:
-            print(f"⚠️ [ID3 TAG WARN]: {e}")
+        except Exception:
+            pass
 
         return final_mp3
 
