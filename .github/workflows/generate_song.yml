@@ -16,6 +16,9 @@ on:
         required: true
         default: 'Kisah dua jiwa yang terpisah jarak namun disatukan oleh kesetiaan dan rindu abadi'
 
+permissions:
+  contents: write
+
 jobs:
   produce_song:
     runs-on: ubuntu-latest
@@ -23,14 +26,16 @@ jobs:
     steps:
       - name: Checkout Repositori
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Sediakan Python 3.10 (Stabil)
+      - name: Sediakan Python 3.10
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
           cache: 'pip'
 
-      - name: Pasang Pakej Audio Sistem (FFmpeg, FluidSynth & SoundFont)
+      - name: Pasang Pakej Audio Sistem
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
@@ -55,7 +60,19 @@ jobs:
         run: |
           python bin/run_song_generator.py
 
-      - name: Simpan Hasil MP3 & JSON sebagai Artifact
+      - name: Commit & Push MP3 serta JSON Terus ke Repo
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f output/*.mp3 data/*.json
+          if git diff --staged --quiet; then
+            echo "Tiada perubahan fail untuk di-commit."
+          else
+            git commit -m "chore(release): auto-generated new song audio & metadata [skip ci]"
+            git push origin main
+          fi
+
+      - name: Simpan Sandaran Salinan (Artifact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
