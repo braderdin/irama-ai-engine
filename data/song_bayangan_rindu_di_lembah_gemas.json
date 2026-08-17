@@ -1,0 +1,72 @@
+{
+  "title": "Bayangan Rindu di Lembah Gemas",
+  "genre": "90s Malay Rock Ballad",
+  "mood": "Syahdu, Rindu, Bertenaga di Chorus",
+  "theme": "Pencarian ketenangan hidup dan memori kasih yang tidak pernah padam",
+  "audio_synthesis_prompt": "1.  **Analyze User Input:**\n   - Genre: 90s Malay Rock Ballad\n   - Mood: Syahdu, Rindu, Bertenaga di Chorus (meaning: melancholic/longing, energetic in chorus)\n   - BPM: 80\n   - Vocal Style: Penerangan (meaning: enlightenment/clarity, but in context likely means clear, expressive, guiding vocals)\n   - Instruments:",
+  "director_blueprint": {
+    "target_duration": "3:30",
+    "bpm": 80,
+    "key_signature": "E Minor",
+    "vocal_style": "Penerangan",
+    "instrumentation": [
+      "Gitar Akustik",
+      "Piano",
+      "Gitar Elektrik",
+      "Bass",
+      "Drums"
+    ],
+    "arrangement_timeline": [
+      {
+        "section": "Intro",
+        "start_time": "0:00",
+        "end_time": "0:20",
+        "energy": "Low"
+      },
+      {
+        "section": "Verse 1",
+        "start_time": "0:20",
+        "end_time": "0:55",
+        "energy": "Medium"
+      },
+      {
+        "section": "Pre-Chorus",
+        "start_time": "0:55",
+        "end_time": "1:10",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus 1",
+        "start_time": "1:10",
+        "end_time": "1:45",
+        "energy": "High"
+      },
+      {
+        "section": "Verse 2",
+        "start_time": "1:45",
+        "end_time": "2:20",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus 2",
+        "start_time": "2:20",
+        "end_time": "2:55",
+        "energy": "High"
+      },
+      {
+        "section": "Bridge",
+        "start_time": "2:55",
+        "end_time": "3:15",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus 3",
+        "start_time": "3:15",
+        "end_time": "3:30",
+        "energy": "High"
+      }
+    ]
+  },
+  "full_lyrics": "[Intro]\n(Petikan gitar akustik yang melankolik, disusuli alunan piano yang sayu)\n[Verse 1]\nDi pinggir lembah yang kian membisu\nAngin menyapa membawa debu\nKenangan lama kembali menyatu\nMembakar jiwa yang kian lesu\nLangkah terhenti di celah sunyi\nMencari makna yang belum pasti\nWajahmu hadir di dalam mimpi\nMenikam kalbu yang sepi ini\n[Pre-Chorus]\nOoo... Mengapa rindu ini tak pernah padam\nBagai ombak yang terus menghunjam\nDi dalam dada yang semakin kelam\n[Chorus]\nDi lembah Gemas rindu membara\nMengenang kasih yang kian melara\nKau adalah bintang di malam bicara\nPenerang jiwa di kala sengsara\nWalau jarak memisahkan kita\nNamun cintamu tetap bertahta\nMenjadi azimat dalam air mata\nHingga ke akhir menutup mata\n[Verse 2]\nGemersik sungai mengalir tenang\nMembawa pergi segala kenang\nNamun bayangmu tetap bertandang\nDi ruang hati yang kian gersang\n[Chorus]\nDi lembah Gemas rindu membara\nMengenang kasih yang kian melara\nKau adalah bintang di malam bicara\nPenerang jiwa di kala sengsara\nWalau jarak memisahkan kita\nNamun cintamu tetap bertahta\nMenjadi azimat dalam air mata\nHingga ke akhir menutup mata\n[Bridge / Solo Gitar]\n(Solo gitar elektrik yang panjang, penuh dengan teknik bending yang menyayat hati, beralih ke nada tinggi yang bertenaga)\nOoo... Takkan pernah padam!\nCinta ini... Takkan pernah padam!\n[Chorus]\nDi lembah Gemas rindu membara\nMengenang kasih yang kian melara\nKau adalah bintang di malam bicara\nPenerang jiwa di kala sengsara\nWalau jarak memisahkan kita\nNamun cintamu tetap bertahta\nMenjadi azimat dalam air mata\nHingga ke akhir menutup mata\n[Outro]\n(Tempo perlahan, hanya petikan gitar akustik dan piano)\nHanya bayangan...\nDi lembah sepi...\nMenanti dirimu...\nKembali...",
+  "created_at": "2026-08-18 01:07:21"
+}

@@ -1,0 +1,66 @@
+name: Irama AI Song Production Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      genre:
+        description: 'Genre Lagu'
+        required: true
+        default: '90s Malay Rock Duet Ballad'
+      mood:
+        description: 'Mood Lagu'
+        required: true
+        default: 'Syahdu, Romantis, Bertenaga di Chorus'
+      theme:
+        description: 'Tema Lirik'
+        required: true
+        default: 'Kisah dua jiwa yang terpisah jarak namun disatukan oleh kesetiaan dan rindu abadi'
+
+jobs:
+  produce_song:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repositori
+        uses: actions/checkout@v4
+
+      - name: Sediakan Python 3.10 (Stabil)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Pasang Pakej Audio Sistem (FFmpeg, FluidSynth & SoundFont)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
+
+      - name: Pasang Dependensi Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Jalankan Enjin Penjana Lagu
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_BASE_URL: ${{ secrets.OPENROUTER_BASE_URL }}
+          OPENROUTER_MODEL_01: ${{ secrets.OPENROUTER_MODEL_01 }}
+          OPENROUTER_MODEL_02: ${{ secrets.OPENROUTER_MODEL_02 }}
+          OPENROUTER_MODEL_03: ${{ secrets.OPENROUTER_MODEL_03 }}
+          OPENROUTER_MODEL_04: ${{ secrets.OPENROUTER_MODEL_04 }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          UPSTASH_VECTOR_REST_URL: ${{ secrets.UPSTASH_VECTOR_REST_URL }}
+          UPSTASH_VECTOR_REST_TOKEN: ${{ secrets.UPSTASH_VECTOR_REST_TOKEN }}
+        run: |
+          python bin/run_song_generator.py
+
+      - name: Simpan Hasil MP3 & JSON sebagai Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: irama-ai-production-output
+          path: |
+            output/*.mp3
+            data/*.json
+          retention-days: 7

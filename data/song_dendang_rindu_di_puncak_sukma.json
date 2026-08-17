@@ -1,0 +1,78 @@
+{
+  "title": "Dendang Rindu di Puncak Sukma",
+  "genre": "90s Malay Rock Duet Ballad",
+  "mood": "Syahdu, Romantis, Bertenaga di Chorus",
+  "theme": "Kisah dua jiwa yang terpisah jarak namun disatukan oleh kesetiaan dan rindu abadi",
+  "audio_synthesis_prompt": "1.  **Analyze User Input:**\n   - Genre: 90s Malay Rock Duet Ballad\n   - Mood: Syahdu, Romantis, Bertenaga di Chorus\n   - BPM: 80\n   - Vocal Style: Duet harmonious, emotive, passionate\n   - Instruments: Electric Guitar, Piano, Acoustic Guitar, Drums, Bass\n\n2.  **Identify Key Elements for Prompt",
+  "director_blueprint": {
+    "target_duration": "3:30",
+    "bpm": 80,
+    "key_signature": "E Minor",
+    "vocal_style": "Duet harmonious, emotive, passionate",
+    "instrumentation": [
+      "Electric Guitar",
+      "Piano",
+      "Acoustic Guitar",
+      "Drums",
+      "Bass"
+    ],
+    "arrangement_timeline": [
+      {
+        "section": "Intro",
+        "start_time": "0:00",
+        "end_time": "0:20",
+        "energy": "Low"
+      },
+      {
+        "section": "Verse 1 (Lelaki)",
+        "start_time": "0:20",
+        "end_time": "0:55",
+        "energy": "Medium"
+      },
+      {
+        "section": "Pre-Chorus (Lelaki)",
+        "start_time": "0:55",
+        "end_time": "1:10",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus (Duet Bersama)",
+        "start_time": "1:10",
+        "end_time": "1:45",
+        "energy": "High"
+      },
+      {
+        "section": "Verse 2 (Wanita)",
+        "start_time": "1:45",
+        "end_time": "2:20",
+        "energy": "Medium"
+      },
+      {
+        "section": "Pre-Chorus (Wanita)",
+        "start_time": "2:20",
+        "end_time": "2:35",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus (Duet Bersama)",
+        "start_time": "2:35",
+        "end_time": "3:10",
+        "energy": "High"
+      },
+      {
+        "section": "Bridge (Duet Bersahutan)",
+        "start_time": "3:10",
+        "end_time": "3:25",
+        "energy": "Medium"
+      },
+      {
+        "section": "Outro",
+        "start_time": "3:25",
+        "end_time": "3:30",
+        "energy": "Low"
+      }
+    ]
+  },
+  "full_lyrics": "Tajuk Lagu: Dendang Rindu di Puncak Sukma\nGenre: 90s Malay Rock Duet Ballad\n[Intro]\n(Petikan gitar elektrik dengan *distortion* halus, disulami alunan piano yang megah dan dram yang bermula dengan rentak perlahan namun bertenaga)\n[Verse 1 (Lelaki)]\nDi bawah langit yang kian membara,\nTerlukis wajahmu di dalam bicara,\nJarak yang memisah bukan penghalang,\nHanya rindu yang kian menerjang.\n[Pre-Chorus (Lelaki)]\nWalau samudera luas membentang,\nNamamu tetap di hati tergenang,\nTakdir yang memisahkan raga kita,\nHanya Tuhan tahu segala rahsia.\n[Chorus (Duet Bersama)]\nDendang rindu di puncak sukma,\nMelaung kasih yang tidak terhingga,\nBiarpun darjat menjadi jurang,\nCinta kita takkan pernah terumbang.\nDengarlah rintihan di dalam jiwa,\nMencari sinar di hujung cahaya,\nBiarpun takdir memisahkan kita,\nSetia ini milikmu selamanya.\n[Verse 2 (Wanita)]\nDi jendela malam yang sunyi sepi,\nKuselitkan doa di dalam mimpi,\nAndai pertemuan hanyalah khayalan,\nBiarlah rindu menjadi teman.\n[Pre-Chorus (Wanita)]\nBukan pangkat yang menjadi ukuran,\nBukan harta yang jadi sandaran,\nHanya ketulusan yang aku dambakan,\nDalam doa yang aku panjatkan.\n[Chorus (Duet Bersama)]\nDendang rindu di puncak sukma,\nMelaung kasih yang tidak terhingga,\nBiarpun darjat menjadi jurang,\nCinta kita takkan pernah terumbang.\nDengarlah rintihan di dalam jiwa,\nMencari sinar di hujung cahaya,\nBiarpun takdir memisahkan kita,\nSetia ini milikmu selamanya.\n[Bridge (Duet Bersahutan)]\n(Lelaki)\nAndai esok mentari tak bersinar,\n(Wanita)\nCintaku padamu takkan pudar,\n(Lelaki)\nBiarlah badai datang melanda,\n(Wanita)\nEngkaulah satu di dalam dada,\n(Duet Bersama)\nOh... Takdir yang memisahkan kita!\n[Chorus (Duet Harmoni)]\n(Vokal harmoni tinggi dengan iringan gitar solo yang melengking dan dram yang rancak)\nDendang rindu di puncak sukma,\nMelaung kasih yang tidak terhingga,\nBiarpun darjat menjadi jurang,\nCinta kita takkan pernah terumbang.\nDengarlah rintihan di dalam jiwa,\nMencari sinar di hujung cahaya,\nBiarpun takdir memisahkan kita,\nSetia ini milikmu selamanya.\n[Outro]\n(Muzik perlahan kembali ke petikan gitar akustik dan piano yang melankolik)\nSetia ini...\nMilikmu selamanya...\n(Bunyi angin sayu dan petikan gitar terakhir yang menghilang perlahan)",
+  "created_at": "2026-08-18 02:03:13"
+}

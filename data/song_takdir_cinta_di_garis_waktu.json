@@ -1,0 +1,78 @@
+{
+  "title": "Takdir Cinta di Garis Waktu",
+  "genre": "90s Malay Rock Duet Ballad",
+  "mood": "Syahdu, Romantis, Bertenaga di Chorus",
+  "theme": "Kisah dua jiwa yang terpisah jarak namun disatukan oleh kesetiaan dan rindu abadi",
+  "audio_synthesis_prompt": "1.  **Analyze User Input:**\n   - Genre: 90s Malay Rock Duet Ballad\n   - Mood: Syahdu, Romantis, Bertenaga di Chorus\n   - BPM: 80\n   - Vocal Style: duet harmonious with emotive male and female voices\n   - Instruments: Piano, Electric Guitar, Bass, Drums, Strings\n\n2.  **Identify Requirements:**\n   - Output EX",
+  "director_blueprint": {
+    "target_duration": "3:30",
+    "bpm": 80,
+    "key_signature": "E Minor",
+    "vocal_style": "Penerangan gaya vokal: duet harmonious with emotive male and female voices",
+    "instrumentation": [
+      "Piano",
+      "Electric Guitar",
+      "Bass",
+      "Drums",
+      "Strings"
+    ],
+    "arrangement_timeline": [
+      {
+        "section": "Intro",
+        "start_time": "0:00",
+        "end_time": "0:15",
+        "energy": "Low"
+      },
+      {
+        "section": "Verse 1",
+        "start_time": "0:15",
+        "end_time": "0:45",
+        "energy": "Medium"
+      },
+      {
+        "section": "Pre-Chorus (Lelaki)",
+        "start_time": "0:45",
+        "end_time": "1:00",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus (Duet)",
+        "start_time": "1:00",
+        "end_time": "1:30",
+        "energy": "High"
+      },
+      {
+        "section": "Verse 2",
+        "start_time": "1:30",
+        "end_time": "2:00",
+        "energy": "Medium"
+      },
+      {
+        "section": "Pre-Chorus (Wanita)",
+        "start_time": "2:00",
+        "end_time": "2:15",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus (Duet)",
+        "start_time": "2:15",
+        "end_time": "2:45",
+        "energy": "High"
+      },
+      {
+        "section": "Bridge (Duet Bersahutan)",
+        "start_time": "2:45",
+        "end_time": "3:10",
+        "energy": "Medium"
+      },
+      {
+        "section": "Chorus (Duet Harmoni)",
+        "start_time": "3:10",
+        "end_time": "3:30",
+        "energy": "High"
+      }
+    ]
+  },
+  "full_lyrics": "[Intro]\n(Alunan piano yang mendayu, disulami petikan gitar elektrik dengan kesan *delay* yang lembut, membina suasana syahdu yang mendalam)\n[Verse 1 (Lelaki)]\nDi bawah langit yang kian kelam,\nKusimpan wajahmu di lubuk terdalam,\nDetik waktu seakan terhenti,\nMenunggu hadirmu kembali ke sisi.\n[Pre-Chorus (Lelaki)]\nWalau samudera luas memisah kita,\nTakkan luntur janji yang bertahta,\nSetiap nafas merakam namamu,\nHanya engkau di dalam doaku.\n[Chorus (Duet Bersama)]\nTakdir cinta di garis waktu,\nMenyatukan rindu yang kian menderu,\nBiar badai datang melanda,\nSetia kita takkan pernah sirna.\n[Verse 2 (Wanita)]\nBintang di langit menjadi saksi,\nBetapa sunyinya malam menanti,\nMencari jejakmu di ufuk jauh,\nMeredah sepi yang kian menjauh.\n[Pre-Chorus (Wanita)]\nAndai takdir kembali bertemu,\nKan kupeluk erat seluruh jiwamu,\nTiada lagi jarak yang memisahkan,\nHanya kasih yang kita agungkan.\n[Chorus (Duet Bersama)]\nTakdir cinta di garis waktu,\nMenyatukan rindu yang kian menderu,\nBiar badai datang melanda,\nSetia kita takkan pernah sirna.\n[Bridge (Duet Bersahutan)]\n(Lelaki) Biarpun jauh di mata memandang,\n(Wanita) Namun di hati sentiasa bertandang,\n(Lelaki) Menanti saat fajar menyinsing,\n(Wanita) Menanti cinta yang tidakkan asing,\n(Duet) Kita bersatu dalam satu takdir!\n[Chorus (Duet Harmoni)]\n(Muzik memuncak dengan dram yang bertenaga dan solo gitar elektrik yang melankolik namun megah)\nTakdir cinta di garis waktu,\nMenyatukan rindu yang kian menderu,\nBiar badai datang melanda,\nSetia kita takkan pernah sirna.\n[Outro]\n(Muzik perlahan-lahan surut, kembali kepada petikan piano yang halus)\nGaris waktu...\nMenjadi saksi...\nCinta kita...\nAbadi...",
+  "created_at": "2026-08-18 01:37:53"
+}
